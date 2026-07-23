@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ToDoFlow — Organize your day with elegance. A premium to-do list app with priorities, categories, due dates, pomodoro, and more." />
+  <title>ToDoFlow — Organize your day with elegance</title>
+
+  <!-- Google Fonts: Poppins + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%93%3C/text%3E%3C/svg%3E" />
+  <script type="module" crossorigin src="/assets/index-Ha1W4amb.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index--iIheqow.css">
+</head>
+<body>
+  <!-- Animated gradient background -->
+  <div class="bg-gradient" aria-hidden="true">
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+  </div>
+
+  <!-- Confetti canvas -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Navbar -->
+  <nav class="navbar" aria-label="Primary">
+    <div class="navbar-inner">
+      <a href="#" class="brand" aria-label="ToDoFlow home">
+        <span class="brand-check" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        </span>
+        <span class="brand-name">ToDoFlow</span>
+      </a>
+      <div class="navbar-actions">
+        <button class="icon-btn" id="streakBtn" aria-label="Daily streak" title="Daily streak">
+          <span aria-hidden="true">🔥</span>
+          <span class="streak-count" id="streakCount">0</span>
+        </button>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="icon-btn" id="settingsBtn" aria-label="Open settings" title="Settings">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero / Header -->
+    <header class="hero fade-in">
+      <div class="hero-text">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          <span>Premium Productivity</span>
+        </div>
+        <h1 class="hero-title">
+          <span class="brand-check hero-check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+          ToDoFlow
+        </h1>
+        <p class="hero-subtitle">Organize your day with elegance.</p>
+        <p class="hero-quote" id="dailyQuote">"Small progress is still progress."</p>
+      </div>
+
+      <!-- Animated productivity illustration -->
+      <div class="hero-illustration" aria-hidden="true">
+        <svg viewBox="0 0 320 260" class="illust">
+          <defs>
+            <linearGradient id="cardGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+              <stop offset="1" stop-color="#eef2ff" stop-opacity="0.8"/>
+            </linearGradient>
+            <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#6366f1"/>
+              <stop offset="1" stop-color="#06b6d4"/>
+            </linearGradient>
+          </defs>
+          <!-- floating card -->
+          <g class="float-card">
+            <rect x="40" y="60" width="220" height="150" rx="20" fill="url(#cardGrad)" filter="url(#shadow)"/>
+            <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#6366f1" flood-opacity="0.18"/></filter>
+            <circle cx="70" cy="95" r="9" class="check-circle"/>
+            <rect x="90" y="89" width="120" height="10" rx="5" class="task-line"/>
+            <circle cx="70" cy="130" r="9" class="check-circle"/>
+            <rect x="90" y="124" width="150" height="10" rx="5" class="task-line"/>
+            <circle cx="70" cy="165" r="9" class="check-circle done-circle"/>
+            <rect x="90" y="159" width="90" height="10" rx="5" class="task-line done-line"/>
+          </g>
+          <!-- progress ring -->
+          <g class="ring-group">
+            <circle cx="240" cy="50" r="26" fill="none" stroke="#e5e7eb" stroke-width="6"/>
+            <circle cx="240" cy="50" r="26" fill="none" stroke="url(#ringGrad)" stroke-width="6" stroke-linecap="round" class="ring-progress" transform="rotate(-90 240 50)"/>
+          </g>
+          <!-- floating icons -->
+          <g class="float-icon-1"><circle cx="50" cy="40" r="14" fill="#06b6d4" opacity="0.85"/></g>
+          <g class="float-icon-2"><rect x="270" y="180" width="24" height="24" rx="7" fill="#f59e0b" opacity="0.85"/></g>
+          <g class="float-icon-3"><path d="M30 210 l10 -18 10 18 z" fill="#ec4899" opacity="0.85"/></g>
+        </svg>
+      </div>
+    </header>
+
+    <!-- Statistics Dashboard -->
+    <section class="stats-grid" aria-label="Statistics dashboard">
+      <div class="stat-card glass" style="--i:0">
+        <div class="stat-icon" data-color="primary">📋</div>
+        <div class="stat-info">
+          <span class="stat-label">Total Tasks</span>
+          <span class="stat-value" data-count="0">0</span>
+        </div>
+      </div>
+      <div class="stat-card glass" style="--i:1">
+        <div class="stat-icon" data-color="success">✅</div>
+        <div class="stat-info">
+          <span class="stat-label">Completed</span>
+          <span class="stat-value" data-count="0">0</span>
+        </div>
+      </div>
+      <div class="stat-card glass" style="--i:2">
+        <div class="stat-icon" data-color="warning">⏳</div>
+        <div class="stat-info">
+          <span class="stat-label">Pending</span>
+          <span class="stat-value" data-count="0">0</span>
+        </div>
+      </div>
+      <div class="stat-card glass" style="--i:3">
+        <div class="stat-icon" data-color="accent">📊</div>
+        <div class="stat-info">
+          <span class="stat-label">Completion</span>
+          <span class="stat-value"><span data-count="0">0</span>%</span>
+        </div>
+      </div>
+      <div class="stat-card glass" style="--i:4">
+        <div class="stat-icon" data-color="error">⏰</div>
+        <div class="stat-info">
+          <span class="stat-label">Overdue</span>
+          <span class="stat-value" data-count="0">0</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Progress + Pomodoro row -->
+    <section class="utilities-row">
+      <div class="progress-card glass">
+        <h3 class="card-title">Your Progress</h3>
+        <div class="progress-ring-wrap">
+          <svg width="150" height="150" viewBox="0 0 150 150">
+            <circle class="progress-bg" cx="75" cy="75" r="62" fill="none" stroke-width="12"/>
+            <circle class="progress-fg" id="progressRing" cx="75" cy="75" r="62" fill="none" stroke-width="12" stroke-linecap="round" transform="rotate(-90 75 75)"/>
+          </svg>
+          <div class="progress-label">
+            <span id="progressPercent">0%</span>
+            <small>Complete</small>
+          </div>
+        </div>
+        <p class="progress-message" id="progressMessage">Let's get started!</p>
+      </div>
+
+      <div class="pomodoro-card glass">
+        <h3 class="card-title">Pomodoro Timer</h3>
+        <div class="pomo-mode-row">
+          <button class="chip pomo-mode active" data-mode="work">Focus · 25</button>
+          <button class="chip pomo-mode" data-mode="break">Break · 5</button>
+        </div>
+        <div class="pomo-display" id="pomoDisplay">25:00</div>
+        <div class="pomo-controls">
+          <button class="btn btn-soft" id="pomoStart">Start</button>
+          <button class="btn btn-soft" id="pomoReset">Reset</button>
+        </div>
+        <p class="pomo-status" id="pomoStatus">Stay focused, one session at a time.</p>
+      </div>
+    </section>
+
+    <!-- Task Composer -->
+    <section class="composer glass" aria-label="Add a task">
+      <form id="taskForm" class="composer-form" autocomplete="off">
+        <div class="composer-main">
+          <input type="text" id="taskInput" class="composer-input" placeholder="What needs to be done?" aria-label="Task title" required maxlength="120" />
+          <div class="composer-options">
+            <select id="prioritySelect" class="select" aria-label="Priority">
+              <option value="high">🔴 High</option>
+              <option value="medium" selected>🟡 Medium</option>
+              <option value="low">🟢 Low</option>
+            </select>
+            <select id="categorySelect" class="select" aria-label="Category">
+              <option value="personal">Personal</option>
+              <option value="work">Work</option>
+              <option value="study">Study</option>
+              <option value="shopping">Shopping</option>
+              <option value="health">Health</option>
+            </select>
+            <input type="date" id="dueDateInput" class="select" aria-label="Due date" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-add" id="addBtn" aria-label="Add task">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>Add</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Toolbar: search, filters, sort -->
+    <section class="toolbar glass">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search tasks..." aria-label="Search tasks" />
+      </div>
+
+      <div class="filter-chips" id="filterChips" role="group" aria-label="Filter tasks">
+        <button class="chip filter-chip active" data-filter="all">All</button>
+        <button class="chip filter-chip" data-filter="active">Active</button>
+        <button class="chip filter-chip" data-filter="completed">Completed</button>
+        <button class="chip filter-chip" data-filter="high">High Priority</button>
+        <button class="chip filter-chip" data-filter="today">Today</button>
+        <button class="chip filter-chip" data-filter="overdue">Overdue</button>
+      </div>
+
+      <div class="sort-wrap">
+        <select id="sortSelect" class="select" aria-label="Sort by">
+          <option value="created">Date Added</option>
+          <option value="due">Due Date</option>
+          <option value="priority">Priority</option>
+          <option value="alpha">Alphabetically</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="quick-actions">
+      <button class="btn btn-ghost" id="completeAllBtn">Complete All</button>
+      <button class="btn btn-ghost" id="deleteCompletedBtn">Delete Completed</button>
+      <button class="btn btn-ghost danger" id="clearAllBtn">Clear All</button>
+      <span class="spacer"></span>
+      <button class="btn btn-ghost" id="exportBtn">Export JSON</button>
+      <button class="btn btn-ghost" id="importBtn">Import JSON</button>
+      <button class="btn btn-ghost" id="printBtn">Print</button>
+      <input type="file" id="importFile" accept="application/json" hidden />
+    </section>
+
+    <!-- Task List -->
+    <section class="task-list-wrap">
+      <ul id="taskList" class="task-list" aria-label="Task list"></ul>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="empty-state" hidden>
+        <div class="empty-illustration" aria-hidden="true">
+          <svg viewBox="0 0 160 160" width="160" height="160">
+            <circle cx="80" cy="80" r="60" class="empty-circle"/>
+            <rect x="55" y="62" width="50" height="6" rx="3" class="empty-line"/>
+            <rect x="55" y="78" width="40" height="6" rx="3" class="empty-line"/>
+            <rect x="55" y="94" width="55" height="6" rx="3" class="empty-line"/>
+            <circle cx="115" cy="45" r="10" class="empty-plus"/>
+            <path d="M115 40 v10 M110 45 h10" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>No tasks yet.</h3>
+        <p>Let's make today productive!</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Action Button (mobile add) -->
+  <button class="fab" id="fab" aria-label="Add task">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+  </button>
+
+  <!-- Edit Modal -->
+  <div class="modal-overlay" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle" hidden>
+    <div class="modal glass">
+      <h3 id="editModalTitle" class="modal-title">Edit Task</h3>
+      <form id="editForm" class="modal-form">
+        <label class="field">
+          <span class="field-label">Title</span>
+          <input type="text" id="editTitle" class="composer-input" maxlength="120" required />
+        </label>
+        <label class="field">
+          <span class="field-label">Notes</span>
+          <textarea id="editNotes" class="composer-input" rows="3" maxlength="300" placeholder="Add notes (optional)"></textarea>
+        </label>
+        <div class="modal-row">
+          <label class="field">
+            <span class="field-label">Priority</span>
+            <select id="editPriority" class="select">
+              <option value="high">🔴 High</option>
+              <option value="medium">🟡 Medium</option>
+              <option value="low">🟢 Low</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-label">Category</span>
+            <select id="editCategory" class="select"></select>
+          </label>
+          <label class="field">
+            <span class="field-label">Due Date</span>
+            <input type="date" id="editDueDate" class="select" />
+          </label>
+        </div>
+        <div class="modal-row">
+          <label class="field">
+            <span class="field-label">Emoji</span>
+            <div class="emoji-picker" id="emojiPicker">
+              <button type="button" class="emoji-opt" data-emoji="">None</button>
+              <button type="button" class="emoji-opt" data-emoji="📝">📝</button>
+              <button type="button" class="emoji-opt" data-emoji="💼">💼</button>
+              <button type="button" class="emoji-opt" data-emoji="📚">📚</button>
+              <button type="button" class="emoji-opt" data-emoji="🛒">🛒</button>
+              <button type="button" class="emoji-opt" data-emoji="💪">💪</button>
+              <button type="button" class="emoji-opt" data-emoji="⚡">⚡</button>
+              <button type="button" class="emoji-opt" data-emoji="🎯">🎯</button>
+              <button type="button" class="emoji-opt" data-emoji="☕">☕</button>
+            </div>
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="editCancel">Cancel (Esc)</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div class="modal-overlay" id="confirmModal" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" hidden>
+    <div class="modal modal-sm glass">
+      <h3 id="confirmTitle" class="modal-title">Are you sure?</h3>
+      <p id="confirmMessage" class="confirm-message">This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="confirmCancel">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmOk">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Drawer -->
+  <div class="modal-overlay" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
+    <div class="modal modal-side glass">
+      <div class="modal-header">
+        <h3 id="settingsTitle" class="modal-title">Settings</h3>
+        <button class="icon-btn" id="settingsClose" aria-label="Close settings">✕</button>
+      </div>
+      <div class="settings-body">
+        <div class="settings-group">
+          <span class="settings-label">Accent Color</span>
+          <div class="accent-swatches" id="accentSwatches">
+            <button class="swatch" data-accent="#6366f1" style="--c:#6366f1" aria-label="Indigo"></button>
+            <button class="swatch" data-accent="#0ea5e9" style="--c:#0ea5e9" aria-label="Sky"></button>
+            <button class="swatch" data-accent="#10b981" style="--c:#10b981" aria-label="Emerald"></button>
+            <button class="swatch" data-accent="#f59e0b" style="--c:#f59e0b" aria-label="Amber"></button>
+            <button class="swatch" data-accent="#ef4444" style="--c:#ef4444" aria-label="Red"></button>
+            <button class="swatch" data-accent="#ec4899" style="--c:#ec4899" aria-label="Pink"></button>
+          </div>
+        </div>
+        <div class="settings-group">
+          <span class="settings-label">Card Style</span>
+          <div class="seg" id="cardStyleSeg">
+            <button class="seg-btn active" data-cardstyle="glass">Glass</button>
+            <button class="seg-btn" data-cardstyle="neu">Neumorph</button>
+            <button class="seg-btn" data-cardstyle="flat">Flat</button>
+          </div>
+        </div>
+        <div class="settings-group">
+          <span class="settings-label">Compact Mode</span>
+          <label class="switch">
+            <input type="checkbox" id="compactToggle" />
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+          </label>
+        </div>
+        <div class="settings-group">
+          <span class="settings-label">Custom Category</span>
+          <div class="custom-cat-row">
+            <input type="text" id="customCatName" class="composer-input" placeholder="Category name" maxlength="20" />
+            <input type="color" id="customCatColor" class="color-input" value="#8b5cf6" aria-label="Category color" />
+            <button class="btn btn-soft" id="addCatBtn">Add</button>
+          </div>
+          <div class="custom-cat-list" id="customCatList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+</body>
+</html>
